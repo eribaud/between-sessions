@@ -35,3 +35,9 @@
 - **Prompt:** Ask whether I have a logo, want to make one, or want 2 or 3 simple SVG drafts, then confirm the logo.
 - **Claude gave:** Round 1: Wavy Sun (a cleaned-up version of the app's current mark), Between (two brackets around a sun) and Bloom (a five-petal flower). Claude recommended Bloom. I passed on all three. Round 2: a lowercase wordmark with a sunrise, a blush app-icon square, and a Sunrise mark (a half sun rising over two horizon lines). Each was shown on light and dark backgrounds and at 48, 32, 24 and 16 px.
 - **My call:** "Uhh none" for round 1, then "Sunrise" from round 2.
+
+## Checkpoint 4, continued: Voice
+
+- **Prompt:** Write one "sounds like / doesn't sound like" example for each brand trait, and I'll edit them.
+- **Claude gave:** Examples for warm, calm, hopeful and grounded. The "sounds like" lines came straight from the app (for example, "Not today. Next time, try a smaller version."). The "doesn't sound like" lines showed what to avoid: guilt, alarm, medical promises and hype.
+- **My call:** "Looks good."
