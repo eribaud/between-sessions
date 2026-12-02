@@ -108,7 +108,7 @@ Each feature below comes from a file in the repository. Unless noted, everything
 - Dark mode and the Appearance setting were added later and haven't had the same hand testing.
 
 **Gaps**
-- **Not deployed.** There's a Vercel setup but no live website yet, and the code isn't in a git repository.
+- **Not deployed.** The code is on GitHub (https://github.com/eribaud/between-sessions), and there's a Vercel setup, but no live website yet.
 - **Reminders aren't live.** Email and texts have only been tested in practice mode. Real sending needs Resend and Twilio accounts, a verified email domain, and US text registration (A2P 10DLC), which can take weeks.
 - **No sync across devices.** Data lives in one browser. Moving it takes a manual copy-and-paste backup.
 - **No real video or people.** The guides are illustrations with a robotic device voice. Video calls only open the therapist's own link.

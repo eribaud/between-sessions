@@ -8,7 +8,7 @@ Between Sessions is a mental health web app for the days between therapy session
 ## Links
 
 - **Live app (claude.ai artifact):** https://claude.ai/artifact/FUZrENJf4k61szW37niz1m
-- **Code repository:** to be added once the GitHub repository is created
+- **Code repository:** https://github.com/eribaud/between-sessions
 
 ## What's in this folder
 
