@@ -53,3 +53,9 @@
 - **Prompt:** Build styleguide.html from tokens.css with swatches, fonts, the type scale, spacing and radius, five standard components with states, and one component specific to this app that we choose together. Use only var(--token) values.
 - **Claude gave:** Suggested two app-specific components, the mood rating scale or the activity row, and recommended the rating scale. After I picked it, Claude built the guide with 77 named color swatches, both fonts with all nine type sizes, spacing, radius and shadow scales, and buttons, text input, cards, navigation, alerts and an interactive mood rating scale, each with hover, focus and disabled states. It added layout size tokens (and later a card width token) to tokens.json instead of hardcoding them, fixed a cramped card, and checked the page at laptop and phone sizes.
 - **My call:** "Mood rating scale" for the app component, then "Looks good" for the finished guide.
+
+## Reflection
+
+- **Prompt:** "Write it for me."
+- **Claude gave:** Reminded me that the assignment says the reflection is mine to write and to check my course's AI policy. It then drafted a first-person reflection based on this log (the color audit, Blushing Sands vs. Golden Hour, saying no to the first logos, the contrast fixes, and the checkpoints where I let Claude decide) for me to review and edit.
+- **My call:** "Write it for me." I'll review it and change anything that doesn't sound like me before submitting.
