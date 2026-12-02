@@ -29,3 +29,9 @@
 - **Prompt:** Give me two directions, each with primary, secondary, neutrals, feedback colors and fonts, check WCAG contrast for every text and background pair, and fix anything under 4.5:1.
 - **Claude gave:** Direction A, "Blushing Sands" (a clean-up: blush pink and butter with Outfit and Figtree), and Direction B, "Golden Hour" (a refresh: coral and honey with Fraunces and DM Sans), with a side-by-side preview. All 16 pairs passed in both. Claude also found failing pairs in the current app: white text on blush pink was 2.44:1, and the pink link color on cream was 4.13:1.
 - **My call:** "A: Blushing Sands."
+
+## Checkpoint 4: Logo
+
+- **Prompt:** Ask whether I have a logo, want to make one, or want 2 or 3 simple SVG drafts, then confirm the logo.
+- **Claude gave:** Round 1: Wavy Sun (a cleaned-up version of the app's current mark), Between (two brackets around a sun) and Bloom (a five-petal flower). Claude recommended Bloom. I passed on all three. Round 2: a lowercase wordmark with a sunrise, a blush app-icon square, and a Sunrise mark (a half sun rising over two horizon lines). Each was shown on light and dark backgrounds and at 48, 32, 24 and 16 px.
+- **My call:** "Uhh none" for round 1, then "Sunrise" from round 2.
