@@ -47,3 +47,9 @@
 - **Prompt:** Write tokens.json with primitives and semantic tokens, generate tokens.css from it, and show me a table of the semantic tokens so I can check the names and say what's missing.
 - **Claude gave:** 124 tokens, a generator script (`build-tokens.mjs`) that refuses broken references, and a table of 40 semantic tokens plus a visual swatch preview. It changed primary hover to a lighter blush and disabled text to Dusk on Sand so both pass 4.5:1. It flagged that the accomplishment (A) tag from my original brief had no color, and offered blue or butter.
 - **My call:** "Use butter." Added `color.text.tag-accomplishment` and `color.surface.tag-accomplishment` (Honey 700 on Butter 100, 6.69:1).
+
+## Checkpoint 6: Style guide
+
+- **Prompt:** Build styleguide.html from tokens.css with swatches, fonts, the type scale, spacing and radius, five standard components with states, and one component specific to this app that we choose together. Use only var(--token) values.
+- **Claude gave:** Suggested two app-specific components, the mood rating scale or the activity row, and recommended the rating scale. After I picked it, Claude built the guide with 77 named color swatches, both fonts with all nine type sizes, spacing, radius and shadow scales, and buttons, text input, cards, navigation, alerts and an interactive mood rating scale, each with hover, focus and disabled states. It added layout size tokens (and later a card width token) to tokens.json instead of hardcoding them, fixed a cramped card, and checked the page at laptop and phone sizes.
+- **My call:** "Mood rating scale" for the app component, then "Looks good" for the finished guide.
