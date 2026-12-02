@@ -17,3 +17,9 @@
 - **Prompt:** Read the repo and write the synopsis, then tell me what's wrong or missing, who the real target user is, and what I most want users to do.
 - **Claude gave:** A synopsis built from `src/app.html`, `api/`, `README.md`, `package.json`, `vercel.json`, `build.js` and `dev-server.js`. It flagged that dark mode had been added to the app after its last testing.
 - **My call:** "You answer how you think will be best for each." Claude set the target user as college students in therapy or campus counseling, and the main action as logging one small activity a day with before-and-after mood ratings. It also corrected the testing claim and repository status.
+
+## Checkpoint 2: Brand feel and audit
+
+- **Prompt:** Find every color and font in the code, count how often each color is used, and point out near-duplicates. Then tell me how the brand should feel, whether to clean up or change the look, and what has to stay or go.
+- **Claude gave:** An audit of `src/app.html` and `api/_lib.js`: 278 different colors used 484 times. 426 pairs were nearly identical, collapsing into about 143 groups, one with 37 cream shades. The fonts were Outfit and Figtree, plus leftover Georgia and an old green palette in the saved summary file and the emails. Claude suggested answers.
+- **My call:** "Use your picks." The brand should feel warm, calm, hopeful and grounded. Clean up the current look instead of replacing it. Keep blush pink, butter yellow, Outfit and Figtree. Retire the leftover green, Georgia and the near-duplicate shades.
