@@ -1,2 +1,387 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Between Sessions style guide</title><link rel="stylesheet" href="tokens.css"></head><body></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between Sessions style guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* Every value comes from tokens.css. No hex, rgb or hsl values in this file. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: var(--space-0); background: var(--color-surface-page); color: var(--color-text-default); font-family: var(--font-family-body); font-size: var(--font-size-base); line-height: var(--font-line-height-normal); }
+h1, h2, h3, h4 { font-family: var(--font-family-heading); font-weight: var(--font-weight-medium); letter-spacing: var(--font-tracking-tight); line-height: var(--font-line-height-snug); margin: var(--space-0); }
+h1 { font-size: var(--font-size-4xl); line-height: var(--font-line-height-tight); }
+h2 { font-size: var(--font-size-3xl); margin-bottom: var(--space-4); }
+h3 { font-size: var(--font-size-xl); margin: var(--space-8) var(--space-0) var(--space-3); }
+h4 { font-size: var(--font-size-md); margin: var(--space-6) var(--space-0) var(--space-3); color: var(--color-text-strong); }
+p { margin: var(--space-0); }
+code { font-size: var(--font-size-sm); }
+small, .muted { color: var(--color-text-muted); }
+a { color: var(--color-text-link); font-weight: var(--font-weight-semibold); }
+:focus-visible { outline: var(--border-width-focus) solid var(--color-border-focus); outline-offset: var(--border-width-thick); }
+
+.page { max-width: var(--size-page); margin: var(--space-0) auto; padding: var(--space-10) var(--space-5) var(--space-16); }
+.intro { display: grid; gap: var(--space-4); margin-bottom: var(--space-10); }
+.intro img { height: var(--size-logo); width: auto; }
+.intro p { max-width: var(--size-content); color: var(--color-text-muted); font-size: var(--font-size-md); }
+.toc { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.toc a { display: inline-flex; align-items: center; min-height: var(--size-touch); padding: var(--space-0) var(--space-4); border-radius: var(--radius-pill); background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); text-decoration: none; }
+.toc a:hover { border-color: var(--color-border-strong); }
+section { padding: var(--space-10) var(--space-0); border-top: var(--border-width-thin) solid var(--color-border-default); }
+.eyebrow { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-2); }
+.demo { background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+.demo-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+.state { display: grid; gap: var(--space-2); justify-items: start; }
+.state > small { font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; font-weight: var(--font-weight-bold); }
+
+/* Swatches */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-column), 1fr)); gap: var(--space-3); }
+.swatch { margin: var(--space-0); display: grid; grid-template-columns: var(--size-swatch) 1fr; gap: var(--space-3); align-items: center; background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-md); padding: var(--space-2); }
+.swatch .chip { width: var(--size-swatch); height: var(--size-swatch); border-radius: var(--radius-sm); border: var(--border-width-thin) solid var(--color-border-default); }
+.swatch figcaption { display: grid; gap: var(--space-1); min-width: var(--space-0); }
+.swatch code { font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+.swatch small { font-size: var(--font-size-xs); overflow-wrap: anywhere; }
+
+/* Type */
+.font-card { display: grid; gap: var(--space-2); }
+.font-card .big { font-size: var(--font-size-3xl); }
+.type-row { display: grid; grid-template-columns: var(--size-column) var(--size-swatch) 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-3) var(--space-0); border-bottom: var(--border-width-thin) solid var(--color-border-default); }
+.type-row p { line-height: var(--font-line-height-snug); min-width: var(--space-0); overflow-wrap: anywhere; }
+
+/* Spacing, radius, shadow */
+.space-row { display: grid; grid-template-columns: var(--size-column) var(--size-swatch) 1fr; gap: var(--space-4); align-items: center; padding: var(--space-2) var(--space-0); }
+.space-bar { display: block; height: var(--space-4); background: var(--color-action-primary); border-radius: var(--radius-sm); }
+.radius-row { display: flex; flex-wrap: wrap; gap: var(--space-6); }
+.radius-box { margin: var(--space-0); display: grid; gap: var(--space-2); justify-items: center; }
+.radius-box > span { display: block; width: var(--space-16); height: var(--space-16); background: var(--color-surface-highlight); border: var(--border-width-thick) solid var(--color-sun-400); }
+.radius-box .shadow-demo { background: var(--color-surface-default); border: none; border-radius: var(--radius-lg); }
+.radius-box figcaption { display: grid; justify-items: center; }
+
+/* ---------- Components ---------- */
+/* Button */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--size-touch); padding: var(--space-0) var(--space-5); border-radius: var(--radius-pill); border: var(--border-width-thin) solid transparent; font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer; transition: background-color var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+.btn-primary { background: var(--color-action-primary); color: var(--color-text-on-primary); }
+.btn-primary:hover, .btn-primary.is-hover { background: var(--color-action-primary-hover); }
+.btn-strong { background: var(--color-action-strong); color: var(--color-text-on-strong); }
+.btn-strong:hover, .btn-strong.is-hover { background: var(--color-action-strong-hover); }
+.btn-secondary { background: var(--color-action-secondary); color: var(--color-text-on-secondary); }
+.btn-secondary:hover, .btn-secondary.is-hover { background: var(--color-action-secondary-hover); }
+.btn-quiet { background: transparent; color: var(--color-text-link); }
+.btn-quiet:hover, .btn-quiet.is-hover { background: var(--color-surface-tint); }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible, .btn.is-focus { outline: var(--border-width-focus) solid var(--color-border-focus); outline-offset: var(--border-width-thick); }
+.btn:disabled, .btn.is-disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled); cursor: not-allowed; transform: none; }
+
+/* Text input */
+.field { display: grid; gap: var(--space-2); width: 100%; max-width: var(--size-page); }
+.field label { font-weight: var(--font-weight-semibold); }
+.input { min-height: var(--size-touch); width: 100%; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); border: var(--border-width-thin) solid var(--color-border-default); background: var(--color-surface-default); color: var(--color-text-default); font: inherit; font-size: var(--font-size-base); }
+.input::placeholder { color: var(--color-text-muted); }
+.input:hover, .input.is-hover { border-color: var(--color-border-strong); }
+.input:focus-visible, .input.is-focus { outline: var(--border-width-focus) solid var(--color-border-focus); outline-offset: var(--space-0); border-color: var(--color-border-focus); }
+.input[aria-invalid="true"] { border-color: var(--color-feedback-error-text); }
+.input:disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled); cursor: not-allowed; }
+.field-error { color: var(--color-feedback-error-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+.field-hint { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.inputs { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-nav), 1fr)); gap: var(--space-5); }
+
+/* Card */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-card)), 1fr)); gap: var(--space-4); }
+.card { background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: var(--space-5); display: grid; gap: var(--space-3); align-content: start; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.card h3 { margin: var(--space-0); font-size: var(--font-size-lg); }
+.headline { font-family: var(--font-family-heading); font-size: var(--font-size-xl); line-height: var(--font-line-height-snug); }
+.headline em { font-style: normal; color: var(--color-chart-up); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.stat { background: var(--color-surface-subtle); border-radius: var(--radius-md); padding: var(--space-3); }
+.stat b { display: block; font-family: var(--font-family-heading); font-size: var(--font-size-2xl); font-weight: var(--font-weight-medium); }
+.stat span { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.card-link { text-decoration: none; display: grid; gap: var(--space-3); color: inherit; font-weight: inherit; transition: transform var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+.card-link:hover, .card-link.is-hover { transform: translateY(calc(var(--space-1) * -0.5)); box-shadow: var(--shadow-lg); }
+.activity { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-3); align-items: center; background: var(--color-surface-tint); border-radius: var(--radius-md); padding: var(--space-3); }
+.activity small { display: block; }
+.tags { display: inline-flex; gap: var(--space-1); }
+.tag { display: inline-grid; place-items: center; min-width: var(--space-6); height: var(--space-6); padding: var(--space-0) var(--space-2); border-radius: var(--radius-sm); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.tag-p { background: var(--color-surface-tag-pleasure); color: var(--color-text-tag-pleasure); }
+.tag-a { background: var(--color-surface-tag-accomplishment); color: var(--color-text-tag-accomplishment); }
+
+/* Navigation */
+.nav-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--size-nav), 1fr)); gap: var(--space-6); align-items: start; }
+.side-nav { display: grid; gap: var(--space-1); background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-3); }
+.nav-brand { padding: var(--space-2) var(--space-2) var(--space-4); }
+.nav-brand img { height: var(--space-10); width: auto; }
+.nav-link { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-touch); padding: var(--space-0) var(--space-3); border-radius: var(--radius-md); color: var(--color-text-default); text-decoration: none; font-weight: var(--font-weight-regular); }
+.nav-link .dot { width: var(--space-2); height: var(--space-2); border-radius: var(--radius-pill); background: var(--color-border-strong); }
+.nav-link:hover, .nav-link.is-hover { background: var(--color-surface-subtle); }
+.nav-link:focus-visible, .nav-link.is-focus { outline: var(--border-width-focus) solid var(--color-border-focus); outline-offset: var(--space-0); }
+.nav-link[aria-current="page"] { background: var(--color-surface-tag-pleasure); color: var(--color-text-tag-pleasure); font-weight: var(--font-weight-semibold); }
+.nav-link[aria-current="page"] .dot { background: var(--color-action-strong); }
+.nav-link .badge { margin-left: auto; font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.nav-link.is-disabled { color: var(--color-text-disabled); background: var(--color-surface-disabled); cursor: not-allowed; }
+.tab-bar { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); overflow: hidden; }
+.tab { display: grid; place-items: center; gap: var(--space-1); min-height: var(--space-16); color: var(--color-text-muted); text-decoration: none; font-size: var(--font-size-xs); font-weight: var(--font-weight-regular); }
+.tab .dot { width: var(--space-3); height: var(--space-3); border-radius: var(--radius-pill); background: var(--color-border-strong); }
+.tab:hover { background: var(--color-surface-subtle); }
+.tab[aria-current="page"] { color: var(--color-text-default); font-weight: var(--font-weight-bold); }
+.tab[aria-current="page"] .dot { background: var(--color-action-strong); }
+
+/* Alert */
+.alert { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; padding: var(--space-4); border-radius: var(--radius-md); border-left: var(--space-1) solid currentColor; }
+.alert b { display: block; }
+.alert .icon { width: var(--space-5); height: var(--space-5); border-radius: var(--radius-pill); border: var(--border-width-thick) solid currentColor; display: grid; place-items: center; font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.alert-success { background: var(--color-feedback-success-surface); color: var(--color-feedback-success-text); }
+.alert-warning { background: var(--color-feedback-warning-surface); color: var(--color-feedback-warning-text); }
+.alert-error { background: var(--color-feedback-error-surface); color: var(--color-feedback-error-text); }
+.alert-info { background: var(--color-surface-highlight); color: var(--color-text-highlight); }
+.alert-crisis { background: var(--color-surface-default); color: var(--color-text-default); border-left-color: var(--color-action-strong); box-shadow: var(--shadow-md); }
+.alert .alert-action { margin-top: var(--space-2); }
+
+/* Mood rating scale (app-specific component) */
+.rating { display: grid; gap: var(--space-2); max-width: var(--size-page); }
+.rating-label { font-weight: var(--font-weight-semibold); }
+.rating-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+@media (min-width: 560px) { .rating-scale { grid-template-columns: repeat(11, 1fr); } }
+.rating-btn { min-height: var(--size-touch); border-radius: var(--radius-md); border: var(--border-width-thin) solid var(--color-border-default); background: var(--color-surface-tint); color: var(--color-text-default); font: inherit; font-weight: var(--font-weight-bold); font-variant-numeric: tabular-nums; cursor: pointer; transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease); }
+.rating-btn:nth-child(n+4) { background: var(--color-surface-tag-pleasure); }
+.rating-btn:nth-child(n+8) { background: var(--color-surface-highlight); }
+.rating-btn:hover, .rating-btn.is-hover { border-color: var(--color-border-strong); transform: translateY(calc(var(--space-1) * -0.5)); }
+.rating-btn:focus-visible, .rating-btn.is-focus { outline: var(--border-width-focus) solid var(--color-border-focus); outline-offset: var(--border-width-thick); }
+.rating-btn[aria-checked="true"] { background: var(--color-action-selected); border-color: var(--color-action-selected); color: var(--color-text-inverse); }
+.rating-btn:disabled { background: var(--color-surface-disabled); color: var(--color-text-disabled); border-color: var(--color-border-default); cursor: not-allowed; transform: none; }
+.rating-ends { display: flex; justify-content: space-between; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.rating-note { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (max-width: 640px) {
+  h1 { font-size: var(--font-size-3xl); }
+  h2 { font-size: var(--font-size-2xl); }
+  .type-row, .space-row { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="intro">
+    <img src="../02-brand-kit/logo/logo.svg" alt="Between Sessions">
+    <h1>Style guide</h1>
+    <p>The Blushing Sands design system for Between Sessions: warm, calm, hopeful and grounded. Every color, size and space on this page comes from <code>tokens.css</code>, which is generated from <code>tokens.json</code>.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Spacing and radius</a><a href="#buttons">Buttons</a><a href="#inputs">Text input</a><a href="#cards">Cards</a><a href="#nav">Navigation</a><a href="#alerts">Alerts</a><a href="#rating">Mood rating scale</a>
+    </nav>
+  </header>
+
+  <section id="color" aria-labelledby="h-color">
+    <p class="eyebrow">Foundations</p>
+    <h2 id="h-color">Color</h2>
+    <p class="muted">Primitives are the raw palette. Semantic tokens say what a color is for and point to a primitive, so components never use a raw shade directly.</p>
+    <h3>Primitives</h3><h4>Brand (Blush to Rose)</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-brand-50)"></span><figcaption><code>--color-brand-50</code><small>#FEF1F3</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-100)"></span><figcaption><code>--color-brand-100</code><small>#FCE1E6</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-200)"></span><figcaption><code>--color-brand-200</code><small>#F8C4CD</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-300)"></span><figcaption><code>--color-brand-300</code><small>#F4A3B0</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-400)"></span><figcaption><code>--color-brand-400</code><small>#F28695</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-500)"></span><figcaption><code>--color-brand-500</code><small>#E0667B</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-600)"></span><figcaption><code>--color-brand-600</code><small>#B8445D</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-700)"></span><figcaption><code>--color-brand-700</code><small>#943449</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-brand-800)"></span><figcaption><code>--color-brand-800</code><small>#6E2636</small></figcaption></figure></div><h4>Sun (Butter to Honey)</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-sun-50)"></span><figcaption><code>--color-sun-50</code><small>#FDF9EC</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-sun-100)"></span><figcaption><code>--color-sun-100</code><small>#F9F0CF</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-sun-200)"></span><figcaption><code>--color-sun-200</code><small>#F2E6B8</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-sun-300)"></span><figcaption><code>--color-sun-300</code><small>#EBD58A</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-sun-400)"></span><figcaption><code>--color-sun-400</code><small>#E2B93F</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-sun-600)"></span><figcaption><code>--color-sun-600</code><small>#8A6610</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-sun-700)"></span><figcaption><code>--color-sun-700</code><small>#6B4F0C</small></figcaption></figure></div><h4>Neutral (Paper to Night)</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-neutral-0)"></span><figcaption><code>--color-neutral-0</code><small>#FFFDF9</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-50)"></span><figcaption><code>--color-neutral-50</code><small>#FBF3E6</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-100)"></span><figcaption><code>--color-neutral-100</code><small>#F4E9E2</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-200)"></span><figcaption><code>--color-neutral-200</code><small>#E8D9D1</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-400)"></span><figcaption><code>--color-neutral-400</code><small>#A8949B</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-600)"></span><figcaption><code>--color-neutral-600</code><small>#76626A</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-800)"></span><figcaption><code>--color-neutral-800</code><small>#4A383E</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-900)"></span><figcaption><code>--color-neutral-900</code><small>#3A2A2E</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-neutral-950)"></span><figcaption><code>--color-neutral-950</code><small>#241A1D</small></figcaption></figure></div><h4>Green (success)</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-green-100)"></span><figcaption><code>--color-green-100</code><small>#E3F2EA</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-green-700)"></span><figcaption><code>--color-green-700</code><small>#2B6E50</small></figcaption></figure></div><h4>Amber (warning)</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-amber-100)"></span><figcaption><code>--color-amber-100</code><small>#FBF0D2</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-amber-700)"></span><figcaption><code>--color-amber-700</code><small>#7D5200</small></figcaption></figure></div><h4>Red (error)</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-red-100)"></span><figcaption><code>--color-red-100</code><small>#FCE4E2</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-red-700)"></span><figcaption><code>--color-red-700</code><small>#A8281F</small></figcaption></figure></div><h4>Shadow colors</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-shadow-soft)"></span><figcaption><code>--color-shadow-soft</code><small>rgba(90, 50, 50, 0.05)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-shadow-medium)"></span><figcaption><code>--color-shadow-medium</code><small>rgba(160, 80, 90, 0.08)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-shadow-strong)"></span><figcaption><code>--color-shadow-strong</code><small>rgba(58, 42, 46, 0.16)</small></figcaption></figure></div><h3>Semantic tokens</h3><h4>color.text</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-text-default)"></span><figcaption><code>--color-text-default</code><small>{color.neutral.900}</small><small>Body text and headings</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-muted)"></span><figcaption><code>--color-text-muted</code><small>{color.neutral.600}</small><small>Captions, helper text, labels, timestamps</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-strong)"></span><figcaption><code>--color-text-strong</code><small>{color.neutral.800}</small><small>Secondary headings and emphasis on tinted surfaces</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-link)"></span><figcaption><code>--color-text-link</code><small>{color.brand.600}</small><small>Links and text buttons</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-on-primary)"></span><figcaption><code>--color-text-on-primary</code><small>{color.neutral.900}</small><small>Text on Blush primary buttons</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-on-strong)"></span><figcaption><code>--color-text-on-strong</code><small>{color.neutral.0}</small><small>Text on Rose strong buttons</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-on-secondary)"></span><figcaption><code>--color-text-on-secondary</code><small>{color.neutral.900}</small><small>Text on Butter secondary buttons</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-disabled)"></span><figcaption><code>--color-text-disabled</code><small>{color.neutral.600}</small><small>Text on disabled controls, always on color.surface.disabled</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-inverse)"></span><figcaption><code>--color-text-inverse</code><small>{color.neutral.50}</small><small>Text on dark surfaces, and the logo name on dark</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-tag-pleasure)"></span><figcaption><code>--color-text-tag-pleasure</code><small>{color.brand.700}</small><small>P (pleasure) tag text</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-tag-accomplishment)"></span><figcaption><code>--color-text-tag-accomplishment</code><small>{color.sun.700}</small><small>A (accomplishment) tag text</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-text-highlight)"></span><figcaption><code>--color-text-highlight</code><small>{color.sun.700}</small><small>Text on soft Butter highlight backgrounds</small></figcaption></figure></div><h4>color.surface</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-surface-page)"></span><figcaption><code>--color-surface-page</code><small>{color.neutral.50}</small><small>Page background (Cream)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-default)"></span><figcaption><code>--color-surface-default</code><small>{color.neutral.0}</small><small>Cards, sheets, inputs (Paper)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-subtle)"></span><figcaption><code>--color-surface-subtle</code><small>{color.neutral.100}</small><small>Quiet fills such as list rows and track backgrounds</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-tint)"></span><figcaption><code>--color-surface-tint</code><small>{color.brand.50}</small><small>Blush-tinted cards, such as a planned activity</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-tag-pleasure)"></span><figcaption><code>--color-surface-tag-pleasure</code><small>{color.brand.100}</small><small>P (pleasure) tag and selected chip background</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-tag-accomplishment)"></span><figcaption><code>--color-surface-tag-accomplishment</code><small>{color.sun.100}</small><small>A (accomplishment) tag background</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-highlight)"></span><figcaption><code>--color-surface-highlight</code><small>{color.sun.100}</small><small>Soft Butter highlight, such as the example-data banner</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-disabled)"></span><figcaption><code>--color-surface-disabled</code><small>{color.neutral.100}</small><small>Background of disabled buttons and inputs</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-surface-inverse)"></span><figcaption><code>--color-surface-inverse</code><small>{color.neutral.900}</small><small>Dark surfaces, such as the Help button and toasts</small></figcaption></figure></div><h4>color.action</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-action-primary)"></span><figcaption><code>--color-action-primary</code><small>{color.brand.400}</small><small>Primary button background (Blush)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-action-primary-hover)"></span><figcaption><code>--color-action-primary-hover</code><small>{color.brand.300}</small><small>Primary button on hover (lighter, so Ink text stays above 4.5:1)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-action-strong)"></span><figcaption><code>--color-action-strong</code><small>{color.brand.600}</small><small>Strong button background with white text</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-action-strong-hover)"></span><figcaption><code>--color-action-strong-hover</code><small>{color.brand.700}</small><small>Strong button on hover</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-action-secondary)"></span><figcaption><code>--color-action-secondary</code><small>{color.sun.200}</small><small>Secondary button background (Butter)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-action-secondary-hover)"></span><figcaption><code>--color-action-secondary-hover</code><small>{color.sun.300}</small><small>Secondary button on hover</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-action-selected)"></span><figcaption><code>--color-action-selected</code><small>{color.neutral.900}</small><small>Selected state for rating numbers and chips</small></figcaption></figure></div><h4>color.border</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-border-default)"></span><figcaption><code>--color-border-default</code><small>{color.neutral.200}</small><small>Card, input and divider borders</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-border-strong)"></span><figcaption><code>--color-border-strong</code><small>{color.neutral.400}</small><small>Hovered input borders and stronger dividers</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-border-focus)"></span><figcaption><code>--color-border-focus</code><small>{color.brand.600}</small><small>Keyboard focus ring (4.74:1 on Cream, needs 3:1)</small></figcaption></figure></div><h4>color.feedback</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-feedback-success-text)"></span><figcaption><code>--color-feedback-success-text</code><small>{color.green.700}</small><small>Success message text</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-feedback-success-surface)"></span><figcaption><code>--color-feedback-success-surface</code><small>{color.green.100}</small><small>Success message background</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-feedback-warning-text)"></span><figcaption><code>--color-feedback-warning-text</code><small>{color.amber.700}</small><small>Warning message text</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-feedback-warning-surface)"></span><figcaption><code>--color-feedback-warning-surface</code><small>{color.amber.100}</small><small>Warning message background</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-feedback-error-text)"></span><figcaption><code>--color-feedback-error-text</code><small>{color.red.700}</small><small>Error message and field error text</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-feedback-error-surface)"></span><figcaption><code>--color-feedback-error-surface</code><small>{color.red.100}</small><small>Error message background</small></figcaption></figure></div><h4>color.logo</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-logo-sun)"></span><figcaption><code>--color-logo-sun</code><small>{color.sun.400}</small><small>The sun in the Sunrise logo, stars and sun accents (never text)</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-logo-horizon)"></span><figcaption><code>--color-logo-horizon</code><small>{color.brand.400}</small><small>The light horizon line and rays in the logo</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-logo-horizon-deep)"></span><figcaption><code>--color-logo-horizon-deep</code><small>{color.brand.600}</small><small>The deep horizon line in the logo</small></figcaption></figure></div><h4>color.chart</h4><div class="swatches"><figure class="swatch"><span class="chip" style="background: var(--color-chart-up)"></span><figcaption><code>--color-chart-up</code><small>{color.green.700}</small><small>Mood went up</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-chart-low)"></span><figcaption><code>--color-chart-low</code><small>{color.brand.400}</small><small>Bottom of the mood bar gradient</small></figcaption></figure><figure class="swatch"><span class="chip" style="background: var(--color-chart-mid)"></span><figcaption><code>--color-chart-mid</code><small>{color.sun.200}</small><small>Top of the mood bar gradient</small></figcaption></figure></div>
+  </section>
+
+  <section id="type" aria-labelledby="h-type">
+    <p class="eyebrow">Foundations</p>
+    <h2 id="h-type">Typography</h2>
+    <div class="demo-row">
+      <div class="demo font-card" style="flex: 1 1 var(--size-nav)">
+        <code>--font-family-heading</code>
+        <p class="big" style="font-family: var(--font-family-heading); font-weight: var(--font-weight-medium)">Outfit</p>
+        <p style="font-family: var(--font-family-heading); font-weight: var(--font-weight-medium)">Medium 500: Good afternoon, Maya.</p>
+        <p style="font-family: var(--font-family-heading); font-weight: var(--font-weight-semibold)">Semibold 600: For therapy</p>
+        <small>Headings, page titles, big numbers</small>
+      </div>
+      <div class="demo font-card" style="flex: 1 1 var(--size-nav)">
+        <code>--font-family-body</code>
+        <p class="big" style="font-family: var(--font-family-body)">Figtree</p>
+        <p style="font-weight: var(--font-weight-regular)">Regular 400: Breathe in slowly through your nose.</p>
+        <p style="font-weight: var(--font-weight-semibold)">Semibold 600: Save, I'm starting</p>
+        <p style="font-weight: var(--font-weight-bold)">Bold 700: 1 of 3 done today</p>
+        <small>Body text, buttons, labels, forms</small>
+      </div>
+    </div>
+    <h3>Type scale</h3>
+    <div class="demo"><div class="type-row"><code>--font-size-xs</code><span class="muted">12px</span><p style="font-size: var(--font-size-xs); font-family: var(--font-family-body);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-sm</code><span class="muted">14px</span><p style="font-size: var(--font-size-sm); font-family: var(--font-family-body);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-base</code><span class="muted">16px</span><p style="font-size: var(--font-size-base); font-family: var(--font-family-body);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-md</code><span class="muted">18px</span><p style="font-size: var(--font-size-md); font-family: var(--font-family-body);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-lg</code><span class="muted">20px</span><p style="font-size: var(--font-size-lg); font-family: var(--font-family-heading);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-xl</code><span class="muted">24px</span><p style="font-size: var(--font-size-xl); font-family: var(--font-family-heading);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-2xl</code><span class="muted">30px</span><p style="font-size: var(--font-size-2xl); font-family: var(--font-family-heading);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-3xl</code><span class="muted">36px</span><p style="font-size: var(--font-size-3xl); font-family: var(--font-family-heading);">Small steps, taken gently.</p></div><div class="type-row"><code>--font-size-4xl</code><span class="muted">48px</span><p style="font-size: var(--font-size-4xl); font-family: var(--font-family-heading);">Small steps, taken gently.</p></div></div>
+  </section>
+
+  <section id="space" aria-labelledby="h-space">
+    <p class="eyebrow">Foundations</p>
+    <h2 id="h-space">Spacing and radius</h2>
+    <h3>Spacing (4 px base)</h3>
+    <div class="demo"><div class="space-row"><code>--space-0</code><span class="muted">0px</span><span class="space-bar" style="width: var(--space-0)"></span></div><div class="space-row"><code>--space-1</code><span class="muted">4px</span><span class="space-bar" style="width: var(--space-1)"></span></div><div class="space-row"><code>--space-2</code><span class="muted">8px</span><span class="space-bar" style="width: var(--space-2)"></span></div><div class="space-row"><code>--space-3</code><span class="muted">12px</span><span class="space-bar" style="width: var(--space-3)"></span></div><div class="space-row"><code>--space-4</code><span class="muted">16px</span><span class="space-bar" style="width: var(--space-4)"></span></div><div class="space-row"><code>--space-5</code><span class="muted">20px</span><span class="space-bar" style="width: var(--space-5)"></span></div><div class="space-row"><code>--space-6</code><span class="muted">24px</span><span class="space-bar" style="width: var(--space-6)"></span></div><div class="space-row"><code>--space-8</code><span class="muted">32px</span><span class="space-bar" style="width: var(--space-8)"></span></div><div class="space-row"><code>--space-10</code><span class="muted">40px</span><span class="space-bar" style="width: var(--space-10)"></span></div><div class="space-row"><code>--space-12</code><span class="muted">48px</span><span class="space-bar" style="width: var(--space-12)"></span></div><div class="space-row"><code>--space-16</code><span class="muted">64px</span><span class="space-bar" style="width: var(--space-16)"></span></div></div>
+    <h3>Radius</h3>
+    <div class="demo"><div class="radius-row"><figure class="radius-box"><span style="border-radius: var(--radius-sm)"></span><figcaption><code>--radius-sm</code><small>8px</small></figcaption></figure><figure class="radius-box"><span style="border-radius: var(--radius-md)"></span><figcaption><code>--radius-md</code><small>14px</small></figcaption></figure><figure class="radius-box"><span style="border-radius: var(--radius-lg)"></span><figcaption><code>--radius-lg</code><small>20px</small></figcaption></figure><figure class="radius-box"><span style="border-radius: var(--radius-xl)"></span><figcaption><code>--radius-xl</code><small>28px</small></figcaption></figure><figure class="radius-box"><span style="border-radius: var(--radius-pill)"></span><figcaption><code>--radius-pill</code><small>999px</small></figcaption></figure></div></div>
+    <h3>Shadow</h3>
+    <div class="demo"><div class="radius-row"><figure class="radius-box"><span class="shadow-demo" style="box-shadow: var(--shadow-sm)"></span><figcaption><code>--shadow-sm</code></figcaption></figure><figure class="radius-box"><span class="shadow-demo" style="box-shadow: var(--shadow-md)"></span><figcaption><code>--shadow-md</code></figcaption></figure><figure class="radius-box"><span class="shadow-demo" style="box-shadow: var(--shadow-lg)"></span><figcaption><code>--shadow-lg</code></figcaption></figure></div></div>
+  </section>
+
+  <section id="buttons" aria-labelledby="h-buttons">
+    <p class="eyebrow">Component</p>
+    <h2 id="h-buttons">Buttons</h2>
+    <p class="muted">Pill-shaped, at least 44 px tall. Blush buttons always use Ink text, because white on Blush fails contrast.</p>
+    
+    <div class="demo"><h4 style="margin: var(--space-0)">Primary</h4><div class="demo-row">
+      <div class="state"><small>Default</small><button class="btn btn-primary">I did it</button></div>
+      <div class="state"><small>Hover</small><button class="btn btn-primary is-hover">I did it</button></div>
+      <div class="state"><small>Focus</small><button class="btn btn-primary is-focus">I did it</button></div>
+      <div class="state"><small>Disabled</small><button class="btn btn-primary" disabled>I did it</button></div>
+    </div></div>
+    <div class="demo"><h4 style="margin: var(--space-0)">Strong</h4><div class="demo-row">
+      <div class="state"><small>Default</small><button class="btn btn-strong">Build session summary</button></div>
+      <div class="state"><small>Hover</small><button class="btn btn-strong is-hover">Build session summary</button></div>
+      <div class="state"><small>Focus</small><button class="btn btn-strong is-focus">Build session summary</button></div>
+      <div class="state"><small>Disabled</small><button class="btn btn-strong" disabled>Build session summary</button></div>
+    </div></div>
+    <div class="demo"><h4 style="margin: var(--space-0)">Secondary</h4><div class="demo-row">
+      <div class="state"><small>Default</small><button class="btn btn-secondary">Save, I'm starting</button></div>
+      <div class="state"><small>Hover</small><button class="btn btn-secondary is-hover">Save, I'm starting</button></div>
+      <div class="state"><small>Focus</small><button class="btn btn-secondary is-focus">Save, I'm starting</button></div>
+      <div class="state"><small>Disabled</small><button class="btn btn-secondary" disabled>Save, I'm starting</button></div>
+    </div></div>
+    <div class="demo"><h4 style="margin: var(--space-0)">Quiet</h4><div class="demo-row">
+      <div class="state"><small>Default</small><button class="btn btn-quiet">Didn't happen</button></div>
+      <div class="state"><small>Hover</small><button class="btn btn-quiet is-hover">Didn't happen</button></div>
+      <div class="state"><small>Focus</small><button class="btn btn-quiet is-focus">Didn't happen</button></div>
+      <div class="state"><small>Disabled</small><button class="btn btn-quiet" disabled>Didn't happen</button></div>
+    </div></div>
+  </section>
+
+  <section id="inputs" aria-labelledby="h-inputs">
+    <p class="eyebrow">Component</p>
+    <h2 id="h-inputs">Text input</h2>
+    <p class="muted">Form text is 16 px so iPhones don't zoom in. Errors appear in words under the field, not as color alone.</p>
+    <div class="demo inputs">
+      <div class="field"><label for="i1">Add something for today</label><input class="input" id="i1" placeholder="Add something small for today"><span class="field-hint">Default</span></div>
+      <div class="field"><label for="i2">Add something for today</label><input class="input is-hover" id="i2" value="Walk to the coffee shop"><span class="field-hint">Hover</span></div>
+      <div class="field"><label for="i3">Email address</label><input class="input is-focus" id="i3" type="email" value="maya@example.com"><span class="field-hint">Focus</span></div>
+      <div class="field"><label for="i4">Your note</label><input class="input" id="i4" aria-invalid="true" aria-describedby="i4-err"><span class="field-error" id="i4-err">Your note can't be empty.</span></div>
+      <div class="field"><label for="i5">Phone number</label><input class="input" id="i5" value="+1 555 123 4567" disabled><span class="field-hint">Disabled: confirm your email first</span></div>
+    </div>
+  </section>
+
+  <section id="cards" aria-labelledby="h-cards">
+    <p class="eyebrow">Component</p>
+    <h2 id="h-cards">Cards</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="card-head"><h3>Your evidence</h3><a href="#cards">Open →</a></div>
+        <p class="headline"><em>16 of 17 times</em> you didn't feel like it, your mood still went up.</p>
+        <div class="stats"><div class="stat"><b>+1.8</b><span>average mood change</span></div><div class="stat"><b>97%</b><span>felt better after</span></div></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Today</h3><span class="muted">1 of 3 done</span></div>
+        <div class="activity"><span class="muted">8:30 AM</span><span><b>Walk to the coffee shop</b><small>Planned · tap to rate</small></span><span class="tags"><span class="tag tag-p">P</span><span class="tag tag-a">A</span></span></div>
+        <div class="activity"><span class="muted">7:00 PM</span><span><b>Call Mom</b><small>Done · mood 3 → 7</small></span><span class="tags"><span class="tag tag-p">P</span></span></div>
+        <button class="btn btn-primary">Rate: Walk to the coffee shop</button>
+      </article>
+      <a class="card card-link is-hover" href="#cards">
+        <div class="card-head"><h3>Next session</h3><span class="muted">Hover</span></div>
+        <p class="headline">Session is tomorrow.</p>
+        <p class="muted">4 open notes, 2 starred.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="nav" aria-labelledby="h-nav">
+    <p class="eyebrow">Component</p>
+    <h2 id="h-nav">Navigation</h2>
+    <div class="nav-demo">
+      <nav class="side-nav" aria-label="Example sidebar">
+        <div class="nav-brand"><img src="../02-brand-kit/logo/logo.svg" alt="Between Sessions"></div>
+        <a class="nav-link" href="#nav" aria-current="page"><span class="dot"></span>Home</a>
+        <a class="nav-link is-hover" href="#nav"><span class="dot"></span>Today<span class="badge">1/3</span></a>
+        <a class="nav-link is-focus" href="#nav"><span class="dot"></span>How it's going</a>
+        <a class="nav-link" href="#nav"><span class="dot"></span>For therapy<span class="badge">4</span></a>
+        <a class="nav-link" href="#nav"><span class="dot"></span>Week plan</a>
+        <a class="nav-link" href="#nav"><span class="dot"></span>Activity ideas</a>
+        <span class="nav-link is-disabled" aria-disabled="true"><span class="dot"></span>Reminders (needs the app's website)</span>
+      </nav>
+      <div class="state" style="align-content: start">
+        <small>States in the sidebar: current (Home), hover (Today), focus (How it's going), disabled (Reminders)</small>
+        <small>Phone tab bar</small>
+        <nav class="tab-bar" aria-label="Example tab bar" style="width: 100%">
+          <a class="tab" href="#nav" aria-current="page"><span class="dot"></span>Home</a>
+          <a class="tab" href="#nav"><span class="dot"></span>Today</a>
+          <a class="tab" href="#nav"><span class="dot"></span>Therapy</a>
+          <a class="tab" href="#nav"><span class="dot"></span>Week</a>
+          <a class="tab" href="#nav"><span class="dot"></span>Ideas</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section id="alerts" aria-labelledby="h-alerts">
+    <p class="eyebrow">Component</p>
+    <h2 id="h-alerts">Alerts</h2>
+    <p class="muted">Red is only for errors, never for low moods. Every alert has words and an icon, so color is never the only signal.</p>
+    <div class="demo">
+      <div class="alert alert-success" role="status"><span class="icon" aria-hidden="true">✓</span><div><b>Logged.</b>Your mood went from 3 to 7.</div></div>
+      <div class="alert alert-info" role="status"><span class="icon" aria-hidden="true">i</span><div><b>You're looking at an example.</b>Maya's two weeks. Nothing you change here is saved.</div></div>
+      <div class="alert alert-warning" role="status"><span class="icon" aria-hidden="true">!</span><div><b>That session date has passed.</b>Add the next one when you know it.</div></div>
+      <div class="alert alert-error" role="alert"><span class="icon" aria-hidden="true">×</span><div><b>That code didn't match.</b>Check the latest email and try again.</div></div>
+      <div class="alert alert-crisis" role="note"><span class="icon" aria-hidden="true">+</span><div><b>If you might hurt yourself or you're in danger right now:</b>Call or text 988 (Suicide and Crisis Lifeline), or call 911 in an emergency.<div class="alert-action"><button class="btn btn-strong">Open Help</button></div></div></div>
+    </div>
+  </section>
+
+  <section id="rating" aria-labelledby="h-rating">
+    <p class="eyebrow">App-specific component</p>
+    <h2 id="h-rating">Mood rating scale</h2>
+    <p class="muted">The heart of Between Sessions: people rate their mood from 0 to 10 before and after each activity. The buttons fade from blush to butter as the number rises, and they wrap into two rows on phones so each one is easy to tap. Use arrow keys to move between numbers.</p>
+    <div class="demo">
+      <div class="state"><small>Interactive: try it</small></div>
+      
+  <div class="rating ">
+    <p class="rating-label" id="r1">Mood now</p>
+    <div class="rating-scale" role="radiogroup" aria-labelledby="r1">
+      <button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="0">0</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">1</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">2</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">3</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">4</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">5</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">6</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">7</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">8</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">9</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">10</button>
+    </div>
+    <div class="rating-ends"><span>0 · very low</span><span>very good · 10</span></div>
+  </div>
+      <p class="rating-note" id="r1-out" aria-live="polite">Pick a number.</p>
+    </div>
+    <div class="demo">
+      <div class="state"><small>Selected (7), with hover on 5 and focus on 9</small></div>
+      
+  <div class="rating ">
+    <p class="rating-label" id="r2">How much do you feel like doing it?</p>
+    <div class="rating-scale" role="radiogroup" aria-labelledby="r2">
+      <button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">0</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">1</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">2</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">3</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">4</button><button type="button" role="radio" class="rating-btn is-hover" aria-checked="false"  tabindex="-1">5</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">6</button><button type="button" role="radio" class="rating-btn " aria-checked="true"  tabindex="0">7</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">8</button><button type="button" role="radio" class="rating-btn is-focus" aria-checked="false"  tabindex="-1">9</button><button type="button" role="radio" class="rating-btn " aria-checked="false"  tabindex="-1">10</button>
+    </div>
+    <div class="rating-ends"><span>0 · very low</span><span>very good · 10</span></div>
+  </div>
+    </div>
+    <div class="demo">
+      <div class="state"><small>Disabled: the "after" scale until you tap "Save, I'm starting"</small></div>
+      
+  <div class="rating is-disabled">
+    <p class="rating-label" id="r3">Mood after</p>
+    <div class="rating-scale" role="radiogroup" aria-labelledby="r3">
+      <button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="0">0</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">1</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">2</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">3</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">4</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">5</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">6</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">7</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">8</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">9</button><button type="button" role="radio" class="rating-btn " aria-checked="false" disabled tabindex="-1">10</button>
+    </div>
+    <div class="rating-ends"><span>0 · very low</span><span>very good · 10</span></div>
+  </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// Radio behavior for the interactive rating scale: click to select, arrow keys to move.
+document.querySelectorAll('.rating-scale').forEach(group => {
+  const btns = [...group.querySelectorAll('.rating-btn')];
+  const out = document.getElementById(group.getAttribute('aria-labelledby') + '-out');
+  const pick = (b, focus) => {
+    btns.forEach(x => { x.setAttribute('aria-checked', x === b); x.tabIndex = x === b ? 0 : -1; x.classList.remove('is-hover', 'is-focus'); });
+    if (focus) b.focus();
+    if (out) out.textContent = 'You picked ' + b.textContent + ' out of 10.';
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => pick(b, false));
+    b.addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      if (step && !b.disabled) { e.preventDefault(); pick(btns[Math.max(0, Math.min(10, i + step))], true); }
+    });
+  });
+});
+</script>
+</body>
+</html>
