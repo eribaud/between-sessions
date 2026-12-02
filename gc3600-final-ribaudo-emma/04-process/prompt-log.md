@@ -23,3 +23,9 @@
 - **Prompt:** Find every color and font in the code, count how often each color is used, and point out near-duplicates. Then tell me how the brand should feel, whether to clean up or change the look, and what has to stay or go.
 - **Claude gave:** An audit of `src/app.html` and `api/_lib.js`: 278 different colors used 484 times. 426 pairs were nearly identical, collapsing into about 143 groups, one with 37 cream shades. The fonts were Outfit and Figtree, plus leftover Georgia and an old green palette in the saved summary file and the emails. Claude suggested answers.
 - **My call:** "Use your picks." The brand should feel warm, calm, hopeful and grounded. Clean up the current look instead of replacing it. Keep blush pink, butter yellow, Outfit and Figtree. Retire the leftover green, Georgia and the near-duplicate shades.
+
+## Checkpoint 3: Brand direction
+
+- **Prompt:** Give me two directions, each with primary, secondary, neutrals, feedback colors and fonts, check WCAG contrast for every text and background pair, and fix anything under 4.5:1.
+- **Claude gave:** Direction A, "Blushing Sands" (a clean-up: blush pink and butter with Outfit and Figtree), and Direction B, "Golden Hour" (a refresh: coral and honey with Fraunces and DM Sans), with a side-by-side preview. All 16 pairs passed in both. Claude also found failing pairs in the current app: white text on blush pink was 2.44:1, and the pink link color on cream was 4.13:1.
+- **My call:** "A: Blushing Sands."
