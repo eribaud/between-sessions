@@ -41,3 +41,9 @@
 - **Prompt:** Write one "sounds like / doesn't sound like" example for each brand trait, and I'll edit them.
 - **Claude gave:** Examples for warm, calm, hopeful and grounded. The "sounds like" lines came straight from the app (for example, "Not today. Next time, try a smaller version."). The "doesn't sound like" lines showed what to avoid: guilt, alarm, medical promises and hype.
 - **My call:** "Looks good."
+
+## Checkpoint 5: Semantic tokens
+
+- **Prompt:** Write tokens.json with primitives and semantic tokens, generate tokens.css from it, and show me a table of the semantic tokens so I can check the names and say what's missing.
+- **Claude gave:** 124 tokens, a generator script (`build-tokens.mjs`) that refuses broken references, and a table of 40 semantic tokens plus a visual swatch preview. It changed primary hover to a lighter blush and disabled text to Dusk on Sand so both pass 4.5:1. It flagged that the accomplishment (A) tag from my original brief had no color, and offered blue or butter.
+- **My call:** "Use butter." Added `color.text.tag-accomplishment` and `color.surface.tag-accomplishment` (Honey 700 on Butter 100, 6.69:1).

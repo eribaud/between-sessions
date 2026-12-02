@@ -45,12 +45,14 @@
   --color-text-disabled: var(--color-neutral-600); /* Text on disabled controls, always on color.surface.disabled */
   --color-text-inverse: var(--color-neutral-50); /* Text on dark surfaces, and the logo name on dark */
   --color-text-tag-pleasure: var(--color-brand-700); /* P (pleasure) tag text */
+  --color-text-tag-accomplishment: var(--color-sun-700); /* A (accomplishment) tag text */
   --color-text-highlight: var(--color-sun-700); /* Text on soft Butter highlight backgrounds */
   --color-surface-page: var(--color-neutral-50); /* Page background (Cream) */
   --color-surface-default: var(--color-neutral-0); /* Cards, sheets, inputs (Paper) */
   --color-surface-subtle: var(--color-neutral-100); /* Quiet fills such as list rows and track backgrounds */
   --color-surface-tint: var(--color-brand-50); /* Blush-tinted cards, such as a planned activity */
   --color-surface-tag-pleasure: var(--color-brand-100); /* P (pleasure) tag and selected chip background */
+  --color-surface-tag-accomplishment: var(--color-sun-100); /* A (accomplishment) tag background */
   --color-surface-highlight: var(--color-sun-100); /* Soft Butter highlight, such as the example-data banner */
   --color-surface-disabled: var(--color-neutral-100); /* Background of disabled buttons and inputs */
   --color-surface-inverse: var(--color-neutral-900); /* Dark surfaces, such as the Help button and toasts */

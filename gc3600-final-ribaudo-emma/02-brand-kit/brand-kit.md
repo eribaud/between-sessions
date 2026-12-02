@@ -67,9 +67,9 @@ The logo is **Sunrise**: a butter sun rising over two blush horizon lines, next 
 | Primary, strong | Rose | #B8445D | Links, focus rings, strong buttons with white text |
 | Primary, deep | Rose 700 | #943449 | Text on soft blush backgrounds |
 | Secondary | Butter | #F2E6B8 | Secondary buttons, banners, warm highlights |
-| Secondary, light | Butter 100 | #F9F0CF | Soft highlight backgrounds |
+| Secondary, light | Butter 100 | #F9F0CF | Soft highlight backgrounds, A (accomplishment) tags |
 | Secondary, strong | Honey | #E2B93F | The sun in the logo, stars, sun accents (not for text) |
-| Secondary, deep | Honey 700 | #6B4F0C | Text on soft butter backgrounds |
+| Secondary, deep | Honey 700 | #6B4F0C | Text on soft butter backgrounds, A (accomplishment) tag text |
 | Neutral 0 | Paper | #FFFDF9 | Cards, sheets, inputs |
 | Neutral 50 | Cream | #FBF3E6 | Page background |
 | Neutral 100 | Sand | #F4E9E2 | Subtle fills, dividers on cream |
@@ -99,7 +99,8 @@ Every text and background pair was checked against WCAG 2.1. Body text needs at 
 | Strong button | Paper #FFFDF9 | Rose #B8445D | 5.14:1 | Pass |
 | Secondary button | Ink #3A2A2E | Butter #F2E6B8 | 10.83:1 | Pass |
 | Highlight text | Honey 700 #6B4F0C | Butter 100 #F9F0CF | 6.69:1 | Pass |
-| Tag text | Rose 700 #943449 | Blush 100 #FCE1E6 | 5.99:1 | Pass |
+| P tag text | Rose 700 #943449 | Blush 100 #FCE1E6 | 5.99:1 | Pass |
+| A tag text | Honey 700 #6B4F0C | Butter 100 #F9F0CF | 6.69:1 | Pass |
 | Success message | Sage #2B6E50 | #E3F2EA | 5.26:1 | Pass |
 | Warning message | Amber #7D5200 | #FBF0D2 | 6.01:1 | Pass |
 | Error message | Brick #A8281F | #FCE4E2 | 5.80:1 | Pass |
@@ -155,4 +156,5 @@ Both are rounded, friendly sans-serifs that stay easy to read at small sizes. Ou
 - **One palette instead of 278 colors.** The audit found 278 different colors, with 426 nearly identical pairs (for example, 37 cream shades within a hair of each other). The brand now uses the 18 named colors above, plus three feedback pairs.
 - **Retired leftovers:** the old green palette (#587064, #2C6A4D) and Georgia, still used in the saved session summary and in the reminder emails.
 - **Accessibility fixes:** links, focus rings and buttons were darkened or changed to pass contrast (see Contrast above).
+- **Activity tags:** pleasure (P) stays Blush. Accomplishment (A) moves from the app's blue to Butter, so the tags stay inside the brand palette.
 - **New logo:** the wavy-ray sun mark is replaced by the Sunrise logo.
