@@ -1,2 +1,175 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Between Sessions brand board</title><link rel="stylesheet" href="../03-design-system/tokens.css"></head><body></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Between Sessions brand board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../03-design-system/tokens.css">
+<style>
+/* One-page brand summary. Every value comes from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: var(--space-0); background: var(--color-surface-page); color: var(--color-text-default); font-family: var(--font-family-body); font-size: var(--font-size-base); line-height: var(--font-line-height-normal); }
+h1, h2, h3 { font-family: var(--font-family-heading); font-weight: var(--font-weight-medium); letter-spacing: var(--font-tracking-tight); line-height: var(--font-line-height-snug); margin: var(--space-0); }
+p { margin: var(--space-0); }
+.board { max-width: var(--size-page); margin: var(--space-0) auto; padding: var(--space-10) var(--space-5) var(--space-16); display: grid; gap: var(--space-5); grid-template-columns: repeat(12, 1fr); }
+.tile { background: var(--color-surface-default); border: var(--border-width-thin) solid var(--color-border-default); border-radius: var(--radius-lg); padding: var(--space-6); display: grid; gap: var(--space-4); align-content: start; grid-column: span 12; min-width: var(--space-0); }
+.label { font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); letter-spacing: var(--font-tracking-label); text-transform: uppercase; color: var(--color-text-muted); }
+@media (min-width: 860px) {
+  .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; } .span-8 { grid-column: span 8; }
+}
+
+/* Hero with logo */
+.hero { background: var(--color-surface-highlight); border: none; gap: var(--space-5); }
+.hero img { height: var(--space-16); width: auto; max-width: 100%; }
+.hero h1 { font-size: var(--font-size-4xl); line-height: var(--font-line-height-tight); max-width: var(--size-content); }
+.hero p { font-size: var(--font-size-md); color: var(--color-text-strong); max-width: var(--size-content); }
+.logo-row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.logo-dark { background: var(--color-surface-inverse); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+
+/* Personality */
+.traits { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+.trait { background: var(--color-surface-tint); border-radius: var(--radius-md); padding: var(--space-4); }
+.trait h3 { font-size: var(--font-size-lg); }
+.trait p { font-size: var(--font-size-sm); color: var(--color-text-strong); }
+
+/* Palette */
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-column), 1fr)); gap: var(--space-3); }
+.color { border-radius: var(--radius-md); overflow: hidden; border: var(--border-width-thin) solid var(--color-border-default); }
+.color .chip { height: var(--space-16); }
+.color div:last-child { padding: var(--space-2) var(--space-3); display: grid; }
+.color b { font-size: var(--font-size-sm); }
+.color small { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+
+/* Type */
+.type-h { font-family: var(--font-family-heading); font-size: var(--font-size-3xl); font-weight: var(--font-weight-medium); line-height: var(--font-line-height-tight); }
+.type-b { font-size: var(--font-size-md); }
+.type-meta { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.scale-strip { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: baseline; }
+.scale-strip span { font-family: var(--font-family-heading); }
+
+/* Voice */
+.voice { display: grid; gap: var(--space-3); }
+.line { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.say, .dont { border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); font-size: var(--font-size-sm); }
+.say { background: var(--color-feedback-success-surface); color: var(--color-feedback-success-text); }
+.dont { background: var(--color-surface-subtle); color: var(--color-text-muted); text-decoration: line-through; }
+.say b, .dont b { display: block; font-size: var(--font-size-xs); letter-spacing: var(--font-tracking-label); text-transform: uppercase; text-decoration: none; }
+
+/* App in the brand */
+.phone { max-width: var(--size-card); margin: var(--space-0) auto; background: var(--color-surface-page); border: var(--space-2) solid var(--color-surface-inverse); border-radius: var(--radius-xl); padding: var(--space-5) var(--space-4); display: grid; gap: var(--space-3); box-shadow: var(--shadow-lg); }
+.app-top { display: flex; align-items: center; justify-content: space-between; }
+.app-top img { height: var(--space-8); width: auto; }
+.greet { background: var(--color-surface-highlight); border-radius: var(--radius-lg); padding: var(--space-4); display: grid; gap: var(--space-1); }
+.greet h3 { font-size: var(--font-size-xl); }
+.greet p { font-size: var(--font-size-sm); color: var(--color-text-strong); }
+.act { background: var(--color-surface-default); border-radius: var(--radius-md); padding: var(--space-3); display: grid; grid-template-columns: 1fr auto; gap: var(--space-2); align-items: center; border: var(--border-width-thin) solid var(--color-border-default); }
+.act b { display: block; font-size: var(--font-size-sm); }
+.act small { font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.tags { display: inline-flex; gap: var(--space-1); }
+.tag { display: inline-grid; place-items: center; min-width: var(--space-6); height: var(--space-6); border-radius: var(--radius-sm); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+.tag-p { background: var(--color-surface-tag-pleasure); color: var(--color-text-tag-pleasure); }
+.tag-a { background: var(--color-surface-tag-accomplishment); color: var(--color-text-tag-accomplishment); }
+.rate p { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); }
+.rate-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--space-1); }
+.rate-row span { display: grid; place-items: center; min-height: var(--space-8); border-radius: var(--radius-sm); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); background: var(--color-surface-tint); }
+.rate-row span:nth-child(n+4) { background: var(--color-surface-tag-pleasure); }
+.rate-row span:nth-child(n+8) { background: var(--color-surface-highlight); }
+.rate-row span.on { background: var(--color-action-selected); color: var(--color-text-inverse); }
+.btn { display: grid; place-items: center; min-height: var(--size-touch); border-radius: var(--radius-pill); font-weight: var(--font-weight-semibold); background: var(--color-action-primary); color: var(--color-text-on-primary); }
+.toast { background: var(--color-feedback-success-surface); color: var(--color-feedback-success-text); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+.app-notes { display: grid; gap: var(--space-3); align-content: center; }
+.app-notes li { margin-bottom: var(--space-2); }
+.app-notes ul { margin: var(--space-0); padding-left: var(--space-5); }
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: var(--font-size-3xl); }
+  .traits, .line { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main class="board">
+
+  <section class="tile hero" aria-labelledby="h-brand">
+    <img src="logo/logo.svg" alt="Between Sessions logo: a sun rising over two horizon lines">
+    <h1 id="h-brand">Small steps between sessions.</h1>
+    <p>Between Sessions helps college students in therapy log one small activity a day, see in their own numbers that acting lifts their mood, and walk into their next session prepared.</p>
+    <div class="logo-row">
+      <span class="label">Logo on dark</span>
+      <span class="logo-dark"><svg viewBox="0 0 320 64" style="height: var(--space-10); width: auto; display: block;" role="img" aria-label="Between Sessions logo on a dark background"><path d="M14 40 a18 18 0 0 1 36 0 Z" style="fill: var(--color-logo-sun)"/><g style="stroke: var(--color-logo-horizon)" stroke-width="4" stroke-linecap="round"><path d="M32 8 V15"/><path d="M12 17 L16.5 21.5"/><path d="M52 17 L47.5 21.5"/><path d="M4 33 H10"/><path d="M54 33 H60"/></g><path d="M6 44 H58" style="stroke: var(--color-brand-500)" stroke-width="4.5" stroke-linecap="round"/><path d="M16 53 H48" style="stroke: var(--color-logo-horizon)" stroke-width="4.5" stroke-linecap="round"/><text x="76" y="41" font-size="27" font-weight="500" letter-spacing="-0.5" style="font-family: var(--font-family-heading); fill: var(--color-text-inverse)">Between Sessions</text></svg></span>
+    </div>
+  </section>
+
+  <section class="tile span-7" aria-labelledby="h-personality">
+    <p class="label">Personality</p>
+    <h2 id="h-personality">Warm, calm, hopeful, grounded</h2>
+    <div class="traits">
+      <div class="trait"><h3>Warm</h3><p>A kind friend on your side. No guilt, no streaks.</p></div>
+      <div class="trait"><h3>Calm</h3><p>Soft color and steady pacing. Nothing shouts.</p></div>
+      <div class="trait"><h3>Hopeful</h3><p>Real progress in your own numbers, never a promised cure.</p></div>
+      <div class="trait"><h3>Grounded</h3><p>One small step, one breath, one note for therapy.</p></div>
+    </div>
+  </section>
+
+  <section class="tile span-5" aria-labelledby="h-type">
+    <p class="label">Typography</p>
+    <h2 id="h-type" class="type-h">Outfit</h2>
+    <p class="type-meta">Headings · Medium 500, Semibold 600</p>
+    <p class="type-b">Figtree for everything you read: "Breathe in slowly through your nose."</p>
+    <p class="type-meta">Body and interface · Regular 400, Semibold 600, Bold 700</p>
+    <div class="scale-strip" aria-label="Type scale">
+      <span style="font-size: var(--font-size-4xl)">Aa</span><span style="font-size: var(--font-size-3xl)">Aa</span><span style="font-size: var(--font-size-2xl)">Aa</span><span style="font-size: var(--font-size-xl)">Aa</span><span style="font-size: var(--font-size-base)">Aa</span><span style="font-size: var(--font-size-xs)">Aa</span>
+    </div>
+  </section>
+
+  <section class="tile" aria-labelledby="h-palette">
+    <p class="label">Palette · Blushing Sands</p>
+    <h2 id="h-palette">Colors</h2>
+    <div class="palette">
+      <div class="color"><div class="chip" style="background: var(--color-brand-400)"></div><div><b>Blush</b><small>#F28695 · primary buttons</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-brand-600)"></div><div><b>Rose</b><small>#B8445D · links, focus</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-brand-100)"></div><div><b>Blush 100</b><small>#FCE1E6 · P tags</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-sun-200)"></div><div><b>Butter</b><small>#F2E6B8 · secondary</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-sun-400)"></div><div><b>Honey</b><small>#E2B93F · the sun</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-sun-100)"></div><div><b>Butter 100</b><small>#F9F0CF · A tags, banners</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-neutral-0)"></div><div><b>Paper</b><small>#FFFDF9 · cards</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-neutral-50)"></div><div><b>Cream</b><small>#FBF3E6 · page</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-neutral-200)"></div><div><b>Sand 200</b><small>#E8D9D1 · borders</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-neutral-600)"></div><div><b>Dusk</b><small>#76626A · muted text</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-neutral-900)"></div><div><b>Ink</b><small>#3A2A2E · text</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-green-700)"></div><div><b>Sage</b><small>#2B6E50 · success</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-amber-700)"></div><div><b>Amber</b><small>#7D5200 · warning</small></div></div>
+      <div class="color"><div class="chip" style="background: var(--color-red-700)"></div><div><b>Brick</b><small>#A8281F · errors only</small></div></div>
+    </div>
+  </section>
+
+  <section class="tile span-6" aria-labelledby="h-voice">
+    <p class="label">Voice</p>
+    <h2 id="h-voice">How we sound</h2>
+    <div class="voice">
+      <div class="line"><p class="say"><b>Warm</b>"Not today. Next time, try a smaller version."</p><p class="dont"><b>Not</b>"You missed your goal. Try harder tomorrow."</p></div>
+      <div class="line"><p class="say"><b>Calm</b>"Your session is tomorrow. Your notes are ready in the app."</p><p class="dont"><b>Not</b>"URGENT: Your session is in 24 hours! Don't forget!!"</p></div>
+      <div class="line"><p class="say"><b>Hopeful</b>"When you didn't feel like it, your mood still rose 16 of 17 times."</p><p class="dont"><b>Not</b>"This app will cure your depression in two weeks."</p></div>
+      <div class="line"><p class="say"><b>Grounded</b>"Breathe in slowly through your nose."</p><p class="dont"><b>Not</b>"Unlock your highest self and manifest a brand-new you."</p></div>
+    </div>
+  </section>
+
+  <section class="tile span-6" aria-labelledby="h-app">
+    <p class="label">The brand in the app</p>
+    <h2 id="h-app">Today, on a phone</h2>
+    <div class="phone" aria-label="Example of the Today screen">
+      <div class="app-top"><img src="logo/logo.svg" alt="Between Sessions"></div>
+      <div class="greet"><h3>Good afternoon, Maya.</h3><p>When you didn't feel like it, your mood still rose 16 of 17 times.</p></div>
+      <div class="act"><span><b>Walk to the coffee shop</b><small>8:30 AM · Planned · tap to rate</small></span><span class="tags"><span class="tag tag-p">P</span><span class="tag tag-a">A</span></span></div>
+      <div class="rate"><p>Mood now</p><div class="rate-row"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span class="on">7</span><span>8</span><span>9</span><span>10</span></div></div>
+      <span class="btn">I did it</span>
+      <span class="toast">Logged. Your mood went from 3 to 7.</span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
